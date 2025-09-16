@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tamino · Schlingel — Discord Community</title>
+  <meta name="description" content="Offizielle Landingpage von Tamino & dem Discord-Server \"Schlingel\" — Valorant, Minecraft, Browser Games & Party Games.">
+  <link rel="icon" href="data:;base64,iVBORw0KGgo="> 
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">T</div>
+        <div>
+          <h1>Tamino — Schlingel</h1>
+          <p class="lead">Community für Valorant, Minecraft, Browser- & Party-Games</p>
+        </div>
+      </div>
+      <nav aria-label="Hauptnavigation">
+        <a href="#über" class="small">Über</a>
+        <span class="divider">·</span>
+        <a href="#spiele" class="small">Spiele</a>
+        <span class="divider">·</span>
+        <a href="#mitglieder" class="small">Mitglieder</a>
+      </nav>
+    </header>
+
+    <main>
+      <section>
+        <div class="card hero" role="region" aria-label="Intro">
+          <h2>Willkommen bei Schlingel 🎮</h2>
+          <p class="muted">Ein entspannter Server zum Zocken, Lachen und Leute treffen. Hier findest du Teams für Valorant, gemütliche Minecraft-Sessions, schnelle Browser-Games und mehr.</p>
+
+          <div class="tags" aria-hidden="true">
+            <span class="tag">Valorant</span>
+            <span class="tag">Minecraft</span>
+            <span class="tag">Browser Games</span>
+            <span class="tag">Party Games</span>
+            <span class="tag">Community</span>
+          </div>
+
+          <div class="features" id="spiele">
+            <div class="feature">
+              <h4>Valorant</h4>
+              <p class="muted">Finde Teammates, Taktiken diskutieren, Scrims und entspannte Casual-Matches.</p>
+            </div>
+            <div class="feature">
+              <h4>Minecraft</h4>
+              <p class="muted">Survival, Builds, kleine Events und kreative Projekte mit Freunden.</p>
+            </div>
+            <div class="feature">
+              <h4>Browser Games</h4>
+              <p class="muted">Schnelle Runden — ideal für kurze Pausen oder neue Leute kennenlernen.</p>
+            </div>
+            <div class="feature">
+              <h4>Party Games</h4>
+              <p class="muted">Gemeinsame Abende mit Among Us, Fall Guys-ähnlichen Runden und mehr.</p>
+            </div>
+          </div>
+
+          <section id="über">
+            <h3>Über die Leute</h3>
+            <p class="muted">Die Community ist nett, cool und humorvoll — hier wird gescherzt, geholfen und zusammen gespielt. Neue Gesichter sind willkommen, respektvolles Verhalten ist uns wichtig.</p>
+          </section>
+
+          <section id="mitglieder">
+            <h3>Kurz & knapp</h3>
+            <ul class="muted">
+              <li>Lockere Atmosphäre</li>
+              <li>Events & spontane Runden</li>
+              <li>Hilfsbereite Leute mit Sinn für Humor</li>
+            </ul>
+          </section>
+        </div>
+
+        <div class="card">
+          <h3>Was du mitbringen solltest</h3>
+          <p class="muted">Ein Mikro oder Discord-Text ist genug — sei freundlich, respektvoll und offen für Teamplay oder einfach nur Spaß.</p>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <div class="card invite" role="complementary" aria-label="Discord Einladung">
+          <h3>Discord Einladung</h3>
+          <p class="muted small">Klicke, um dem Server beizutreten oder kopiere den Einladungslink.</p>
+
+          <div>
+            <a href="https://discord.gg/6ntsctZax8" target="_blank" rel="noopener noreferrer" aria-label="Discord Server Schlingel beitreten">
+              Jetzt beitreten ↗
+            </a>
+          </div>
+
+          <div class="invite-actions">
+            <button class="copy" id="copyButton" aria-label="Einladungslink kopieren">🔗 Link kopieren</button>
+            <button class="copy" id="openButton" aria-label="Einladungslink in neuem Tab öffnen">Öffnen</button>
+          </div>
+
+          <p id="copyStatus" class="small muted">Link: <code>https://discord.gg/6ntsctZax8</code></p>
+        </div>
+
+        <div class="card">
+          <h4>Kurzinfos</h4>
+          <p class="muted small">Servername: <strong>Schlingel</strong><br>Host: <strong>Tamino</strong></p>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <p>Erstellt für Tamino · Schlingel — &copy; <span id="year"></span></p>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const invite = 'https://discord.gg/6ntsctZax8';
+    const copyButton = document.getElementById('copyButton');
+    const openButton = document.getElementById('openButton');
+    const copyStatus = document.getElementById('copyStatus');
+
+    copyButton.addEventListener('click', async () => {
+      try{
+        await navigator.clipboard.writeText(invite);
+        copyStatus.textContent = 'Link kopiert! Du kannst ihn nun überall einfügen.';
+        copyButton.textContent = '✅ Kopiert';
+        setTimeout(()=>{copyButton.textContent = '🔗 Link kopieren';copyStatus.textContent = 'Link: ' + invite;},2500);
+      }catch(e){
+        copyStatus.textContent = 'Kopieren nicht möglich — bitte manuell markieren und kopieren.';
+      }
+    });
+
+    openButton.addEventListener('click', ()=>{
+      window.open(invite, '_blank', 'noopener');
+    });
+
+    // Scroll-Effekt für Hintergrund
+    window.addEventListener('scroll', ()=>{
+      if(window.scrollY > 50){
+        document.body.classList.add('scrolled');
+      } else {
+        document.body.classList.remove('scrolled');
+      }
+    });
+  </script>
+</body>
+</html>
